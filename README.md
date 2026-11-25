@@ -49,6 +49,8 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 27 | 2026-11-21 | （用 RGB 灯显示系统状态） | （敲 rgb on 后灯长亮绿灯） |
 | Day 28 | 2026-11-22 | （灯随温度连续变色） | （捏芯片后灯变红） |
 | Day 29 | 2026-11-23 | （ BOOT 短按循环切换三种模式） | （短按一下 BOOT，串口依次打印现象） |
+| Day 30 | 2026-11-24 | （ 灯模式掉电不丢（NVS 存 int） ） | （短按 BOOT 两下，灯立刻渐变） |
+| Day 31 | 2026-11-25 | （网页按钮 ） | （点 STATUS → 串口 light mode: 1 (STATUS)，灯变色） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
