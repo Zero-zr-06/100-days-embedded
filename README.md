@@ -55,6 +55,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 33 | 2026-11-27 | （灯总开关存 NVS + 串口 led 命令） | （led off 后 reboot，开机 led switch: OFF 灯还灭） |
 | Day 34 | 2026-11-28 | （自动演示：millis 定时 + 取模循环） | （敲 demo on 后每 3 秒串口自动打印 light mode） |
 | Day 35 | 2026-11-29 | （灯状态搬上 OLED + 模式名一张表三处共用） | （短按两下翻到系统页看到 light / led demo，敲 rgb 串口名字一致） |
+| Day 36 | 2026-11-30 | （阈值收成 setThreshold 统一入口 + 网页 ±1 按钮） | （串口 th 40 / 网页 +1 都走入口，reboot 后 threshold restored: 40.0） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
