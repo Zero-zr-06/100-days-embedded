@@ -57,6 +57,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 35 | 2026-11-29 | （灯状态搬上 OLED + 模式名一张表三处共用） | （短按两下翻到系统页看到 light / led demo，敲 rgb 串口名字一致） |
 | Day 36 | 2026-11-30 | （阈值收成 setThreshold 统一入口 + 网页 ±1 按钮） | （串口 th 40 / 网页 +1 都走入口，reboot 后 threshold restored: 40.0） |
 | Day 37 | 2026-12-01 | （BOOT 键硬件中断计数，volatile + IRAM_ATTR） | （敲 irq 看次数，按 BOOT 后计数增加，irqclr 清零） |
+| Day 38 | 2026-12-02 | （按键消抖：50ms 内多次中断算一次） | （按一下 irq 显示 raw 2~3、debounced 严格加 1） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
