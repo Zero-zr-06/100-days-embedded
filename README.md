@@ -60,6 +60,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 38 | 2026-12-02 | （按键消抖：50ms 内多次中断算一次） | （按一下 irq 显示 raw 2~3、debounced 严格加 1） |
 | Day 39 | 2026-12-03 | （双击检测：消抖后再判 300ms 内二次按键） | （irqclr 后快按两下，irq 显示 dbl: 1；慢按 dbl 为 0） |
 | Day 40 | 2026-12-04 | （双击置标志，主循环切灯：中断不写 Flash） | （快按两下 BOOT 灯亮灭切换，reboot 后保持） |
+| Day 41 | 2026-12-05 | （加彩虹模式 + 模式个数收成 MODE_COUNT） | （连按 BOOT 三下到 RAINBOW，灯常亮每 1.5 秒换色） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
