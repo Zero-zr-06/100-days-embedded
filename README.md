@@ -65,6 +65,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 43 | 2026-12-07 | （网页反向控 demo：setDemo 统一入口，串口网页两条路一个出口） | （点 DEMO ON 串口每 3 秒打印模式；串口 demo off 网页 2 秒内变 OFF） |
 | Day 44 | 2026-12-08 | （按钮改 fetch 无刷新：ctl() 发请求 + upd() 立即刷新） | （点 DEMO ON / RAINBOW 页面不跳不闪，状态秒变；Network 有请求无导航） |
 | Day 45 | 2026-12-09 | （OTA 无线上传补验：FW_TAG 做版本标记，BEFORE→AFTER 靠 ver 命令验证） | （不插数据线 run -e ota -t upload 传 3 分钟 SUCCESS；板子重启后 FW 打印 AFTER，API uptime 归零印证重启） |
+| Day 46 | 2026-12-10 | （NTP 网络对时：configTime 启动 + getLocalTime/strftime，串口 time 和网页 clock 双显示） | （开机 time 回 syncing，几秒后变真实时间；网页 clock 同步显示东八区时间） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
