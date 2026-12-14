@@ -69,6 +69,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 47 | 2026-12-11 | （闹钟：alarm 命令设时分，checkAlarm 每秒比对 NTP 时间，到点 setLedOn(true) 自动开灯） | （设 1~2 分钟后闹钟，到点串口 ALARM! light ON、灯自己亮；一分钟内不重复，网页同步显示 alarm） |
 | Day 48 | 2026-12-12 | （闹钟升级：once/daily 两模式 + saveAlarm 统一入口存 NVS，开机读回掉电不丢） | （设闹钟后 RST 重启仍在；一次性闹钟到点亮后 alarm cleared、再查回 off；网页显示模式后缀） |
 | Day 49 | 2026-12-13 | （告警事件日志：logEvent 把温度+NTP时间写进环形缓冲，log 命令按序打印，网页 last alert 显示最近一条） | （th 调低造告警，log 输出带时间戳的 ON 记录；th 调高恢复后再记一条 OFF，ON/OFF 成对） |
+| Day 50 | 2026-12-14 | （日志持久化：saveLogs 统一入口用 putBytes 把整个日志数组存 NVS，开机 getBytes 读回） | （造告警记一条后按 RST 重启，开机 logs restored: 1，再敲 log 那条带时间戳记录还在） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
