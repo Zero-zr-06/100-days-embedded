@@ -72,6 +72,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 50 | 2026-12-14 | （日志持久化：saveLogs 统一入口用 putBytes 把整个日志数组存 NVS，开机 getBytes 读回） | （造告警记一条后按 RST 重启，开机 logs restored: 1，再敲 log 那条带时间戳记录还在） |
 | Day 51 | 2026-12-15 | （日志导出 CSV：网页下载按钮 + /log.csv 路由，sendHeader 下载头 + 环形遍历拼 CSV） | （点下载得 alog.csv，Excel 可开，表头+带时间戳的 ON/OFF 记录；实测 HTTP 200 + Content-Disposition attachment） |
 | Day 52 | 2026-12-16 | （Deep Sleep 定时唤醒：enable_timer_wakeup 设闹钟 + deep_sleep_start 休眠 + get_wakeup_cause 判断唤醒原因） | （敲 sleep 10 后串口沉默 10 秒，自动打印 WAKE from deep sleep；全局变量归零但 NVS 存的闹钟阈值仍在） |
+| Day 53 | 2026-12-17 | （RTC 内存：RTC_DATA_ATTR 计数器跨睡不丢，区分睡醒/冷启动，串口 wake + 网页 wake 显示） | （待验收：sleep 10 醒后 wake count 从 0 变 1，再睡变 2；按 RST 硬复位清零，敲 wake 随时可查） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
