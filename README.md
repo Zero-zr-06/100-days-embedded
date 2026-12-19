@@ -74,6 +74,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 52 | 2026-12-16 | （Deep Sleep 定时唤醒：enable_timer_wakeup 设闹钟 + deep_sleep_start 休眠 + get_wakeup_cause 判断唤醒原因） | （敲 sleep 10 后串口沉默 10 秒，自动打印 WAKE from deep sleep；全局变量归零但 NVS 存的闹钟阈值仍在） |
 | Day 53 | 2026-12-17 | （RTC 内存：RTC_DATA_ATTR 计数器跨睡不丢，区分睡醒/冷启动，串口 wake + 网页 wake 显示） | （烧录实测：sleep 10 醒后 wake count 从 0 变 1，再睡变 2；按 RST 硬复位清零回 0，敲 wake 随时可查，网页 wake 行同步显示） |
 | Day 54 | 2026-12-18 | （按键唤醒：BOOT 键 GPIO0 做 ext0 低电平唤醒，区分 timer/按键/冷启动三种原因） | （待验收：敲 keywait 睡下，按 BOOT 键立刻醒并打印 WAKE by BOOT key、计数 +1；sleep 5 走定时器唤醒；按 RST 回 cold boot） |
+| Day 55 | 2026-12-19 | （自动休眠循环：autoLoop 开关存 RTC，loop 末尾判断干满 8 秒自己睡 5 秒，醒来从头跑再循环，不用人敲命令） | （待验收：敲 auto on 后无人干预，干 8 秒→睡 5 秒→自动醒、wake count 一路涨；醒着时敲 auto off 停止循环） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
