@@ -76,6 +76,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 54 | 2026-12-18 | （按键唤醒：BOOT 键 GPIO0 做 ext0 低电平唤醒，区分 timer/按键/冷启动三种原因） | （待验收：敲 keywait 睡下，按 BOOT 键立刻醒并打印 WAKE by BOOT key、计数 +1；sleep 5 走定时器唤醒；按 RST 回 cold boot） |
 | Day 55 | 2026-12-19 | （自动休眠循环：autoLoop 开关存 RTC，loop 末尾判断干满 8 秒自己睡 5 秒，醒来从头跑再循环，不用人敲命令） | （烧录实测：敲 auto on 后手不碰键盘，干 8 秒→自己睡 5 秒→定时醒来 wake count 一路涨到 2、3……循环自动转；醒着时敲 auto off 停止，按 RST 硬复位清掉 RTC 开关也停） |
 | Day 56 | 2026-12-20 | （低功耗采样记录器：每次醒来采一次温度存进 RTC 数组，攒够 5 个批量上报 BATCH UPLOAD 再清零，把睡眠管理和数据存储串成电池节点真实工作方式） | （烧录实测：auto on 后每醒一次 sample x/5 涨 1、敲 samples 可查，攒到 5 打印 BATCH UPLOAD 列出 5 个温度后清零重来；按 RST 硬复位清空回 0/5） |
+| Day 57 | 2026-12-21 | （带时间戳的采样记录：给每个样本配 NTP 时间戳存进 RTC 字符串数组，温度和时间一一对应，clockBuf 也放 RTC 让深睡醒来保留对好的时间，上报时「时间+温度」成对打印） | （烧录实测：敲 samples 看到每条带时间如 #1: 2026-12-21 20:06:58 28.3 C，攒到 5 个 BATCH UPLOAD 列出 5 条成对数据；按 RST 清空回 0/5） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
