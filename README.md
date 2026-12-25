@@ -80,6 +80,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 58 | 2026-12-22 | （采样数据导出 CSV：照 Day51 日志 CSV 机制做 /samples.csv，网页按钮一键下载，采样数组顺序遍历比日志环形简单，采集→存储→导出链路闭合） | （烧录实测：攒几个样本后点网页「下载采样 CSV」按钮，浏览器下载 samples.csv，第一行 time,temp，后面每条「时间,温度」与串口 samples 一一对应） |
 | Day 59 | 2026-12-23 | （NVS 持久化采样数据：用 Day50 的 putBytes/getBytes 把样本数组和时间数组存进 Flash，开机先读回、采样/上报后写回，硬复位和掉电都不丢，三层存储 RAM/RTC/NVS 闭环） | （烧录实测：auto on 攒 2~3 个样本后按 RST，开机打印 samples restored from NVS、敲 samples 仍是 2~3/5 且时间温度都在；攒满 5 个 BATCH UPLOAD 清零后按 RST 回 0/5；敲 clear 手动清空） |
 | Day 60 | 2026-12-24 | （复位原因排查：esp_reset_reason 区分 POWERON/EXT/SW/DEEPSLEEP，与 get_wakeup_cause 分清「怎么重启」和「谁叫醒」；复位次数存 NVS，串口 reset 查询、restart 软件复位） | （烧录实测：按 RST 打印 EXT(RST)、敲 restart 打印 SW、sleep 5 睡醒同时打印 WAKE by timer 与 DEEPSLEEP、拔插 USB 打印 POWERON；boot #N 一路涨且掉电不丢，敲 reset 随时可查） |
+| Day 61 | 2026-12-25 | （任务看门狗：板子默认开 5 秒 TWDT+超时重启，esp_task_wdt_add 登记 loop 任务、loop 开头 esp_task_wdt_reset 喂狗，hang 命令卡死不喂狗触发自动重启，接通 Day60 的 WDT/PANIC 复位原因） | （烧录实测：正常跑不重启；敲 hang 后串口沉默约 5 秒自动重启，开机打印 WDT/PANIC 且 boot # 加 1，敲 reset 随时可查） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
