@@ -82,6 +82,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 60 | 2026-12-24 | （复位原因排查：esp_reset_reason 区分 POWERON/EXT/SW/DEEPSLEEP，与 get_wakeup_cause 分清「怎么重启」和「谁叫醒」；复位次数存 NVS，串口 reset 查询、restart 软件复位） | （烧录实测：按 RST 打印 EXT(RST)、敲 restart 打印 SW、sleep 5 睡醒同时打印 WAKE by timer 与 DEEPSLEEP、拔插 USB 打印 POWERON；boot #N 一路涨且掉电不丢，敲 reset 随时可查） |
 | Day 61 | 2026-12-25 | （任务看门狗：板子默认开 5 秒 TWDT+超时重启，esp_task_wdt_add 登记 loop 任务、loop 开头 esp_task_wdt_reset 喂狗，hang 命令卡死不喂狗触发自动重启，接通 Day60 的 WDT/PANIC 复位原因） | （烧录实测：正常跑不重启；敲 hang 后串口沉默约 5 秒自动重启，开机打印 WDT/PANIC 且 boot # 加 1，敲 reset 随时可查） |
 | Day 62 | 2026-12-26 | （设备健康面板：把复位原因、复位次数、睡醒次数、已攒样本数汇进 /api 与网页健康行，串口状态一眼看全，低功耗十天线收口） | （烧录实测：浏览器打开板子 IP 看到 boot #、reset 原因、wake、samples 一行；auto on 攒样本和睡醒后数字跟着涨，hang 重启后 boot # 加 1、reset 变 WDT/PANIC） |
+| Day 63 | 2026-12-27 | （FreeRTOS 双任务：新开 RTOS 专题小工程，xTaskCreate 创建 blinkTask 与 tickTask，vTaskDelay + pdMS_TO_TICKS 各自让出 CPU，灯 500ms 闪、串口 1000ms 打印并行跑） | （烧录实测：彩灯每 0.5 秒红/灭闪一次，同时串口每 1 秒打印 tick N，串口每打 1 行灯正好闪 2 次，两边独立运行互不阻塞） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
