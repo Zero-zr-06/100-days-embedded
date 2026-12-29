@@ -84,6 +84,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 62 | 2026-12-26 | （设备健康面板：把复位原因、复位次数、睡醒次数、已攒样本数汇进 /api 与网页健康行，串口状态一眼看全，低功耗十天线收口） | （烧录实测：浏览器打开板子 IP 看到 boot #、reset 原因、wake、samples 一行；auto on 攒样本和睡醒后数字跟着涨，hang 重启后 boot # 加 1、reset 变 WDT/PANIC） |
 | Day 63 | 2026-12-27 | （FreeRTOS 双任务：新开 RTOS 专题小工程，xTaskCreate 创建 blinkTask 与 tickTask，vTaskDelay + pdMS_TO_TICKS 各自让出 CPU，灯 500ms 闪、串口 1000ms 打印并行跑） | （烧录实测：彩灯每 0.5 秒红/灭闪一次，同时串口每 1 秒打印 tick N，串口每打 1 行灯正好闪 2 次，两边独立运行互不阻塞） |
 | Day 64 | 2026-12-28 | （FreeRTOS 队列：xQueueCreate 建 4 个 float 的传送带，producerTask 每 500ms xQueueSend 模拟温度，consumerTask 用 xQueueReceive 阻塞取数、超 27.0 点红灯告警，任务间协作解耦） | （烧录实测：串口每 0.5 秒 produced 与 consumed 成对出现；温度到 27.4 C 时打印 ALERT! 且彩灯变红，降回 25.0 C 灯灭） |
+| Day 65 | 2026-12-29 | （FreeRTOS 队列传结构体：把序号/温度/湿度/告警打包成 struct Sample，xQueueCreate 按 sizeof(Sample) 建 4 槽队列，xQueueSend/xQueueReceive 整条拷贝传递，FIFO 保证多字段消息顺序不乱；任务栈 2048 被浮点 printf 踩穿后调到 4096） | （烧录实测：串口每 0.5 秒 produced 与 OK/ALERT 成对出现且序号一一对应；27.4 C 打印 ALERT 且彩灯变红，25.0 C 打印 OK 灯灭） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
