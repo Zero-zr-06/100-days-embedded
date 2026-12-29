@@ -51,13 +51,13 @@ void setup() {
 
   // ==========================================================
   // Day 63 填空 C（2 行）：把上面两个任务交给 FreeRTOS 调度
-  //   写法：xTaskCreate(blinkTask, "blink", 2048, NULL, 1, NULL);
-  //         xTaskCreate(tickTask,  "tick",  2048, NULL, 1, NULL);
+  //   写法：xTaskCreate(blinkTask, "blink", 4096, NULL, 1, NULL);
+  //         xTaskCreate(tickTask,  "tick",  4096, NULL, 1, NULL);
   //   参数依次：任务函数、任务名、栈大小(字节)、传参、优先级、句柄(不要就 NULL)
   // ==========================================================
   // ---- 在这里写填空 C ----
-  xTaskCreate(blinkTask, "blink", 2048, NULL, 1, NULL);
-  xTaskCreate(tickTask,  "tick",  2048, NULL, 1, NULL);
+  xTaskCreate(blinkTask, "blink", 4096, NULL, 1, NULL);
+  xTaskCreate(tickTask,  "tick",  4096, NULL, 1, NULL);
 }
 
 void loop() {

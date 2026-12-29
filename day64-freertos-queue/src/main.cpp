@@ -66,8 +66,8 @@ void setup() {
   // ==========================================================
   // ---- 在这里写填空 A ----
   q = xQueueCreate(4, sizeof(float));
-  xTaskCreate(producerTask, "prod", 2048, NULL, 1, NULL);
-  xTaskCreate(consumerTask, "cons", 2048, NULL, 1, NULL);
+  xTaskCreate(producerTask, "prod", 4096, NULL, 1, NULL);
+  xTaskCreate(consumerTask, "cons", 4096, NULL, 1, NULL);
 }
 
 void loop() {
