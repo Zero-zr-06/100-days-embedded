@@ -87,6 +87,7 @@ VS Code + PlatformIO（board: `esp32-s3-devkitc-1`，flash 16MB，`memory_type =
 | Day 65 | 2026-12-29 | （FreeRTOS 队列传结构体：把序号/温度/湿度/告警打包成 struct Sample，xQueueCreate 按 sizeof(Sample) 建 4 槽队列，xQueueSend/xQueueReceive 整条拷贝传递，FIFO 保证多字段消息顺序不乱；任务栈 2048 被浮点 printf 踩穿后调到 4096） | （烧录实测：串口每 0.5 秒 produced 与 OK/ALERT 成对出现且序号一一对应；27.4 C 打印 ALERT 且彩灯变红，25.0 C 打印 OK 灯灭） |
 | Day 66 | 2026-12-30 | （FreeRTOS 二值信号量：BOOT 按键中断 IRAM_ATTR 里只记数并发 xSemaphoreGiveFromISR，btnTask 用 xSemaphoreTake 阻塞等信号后翻转彩灯并打印，中断与任务解耦） | （烧录实测：静置串口安静、灯不闪；每按一次 BOOT 打印一行 btn handled #N (isr=N) 且彩灯红/灭翻转一次） |
 | Day 67 | 2026-12-31 | （FreeRTOS 互斥锁：两个任务各对 sharedCount 加 200 次，xSemaphoreCreateMutex 建锁，Take/Give 包住读改写临界区，taskYIELD 放大竞态，防止丢数；任务末尾补 vTaskDelete(NULL) 避免 return 触发 abort） | （烧录实测：taskA/taskB done 后打印 FINAL sharedCount=400 (expect 400, lost=0)，不再 abort，彩灯变绿） |
+| Day 68 | 2027-01-01 | （FreeRTOS 计数信号量：xSemaphoreCreateCounting(8, 0) 建最多攒 8 次的计数器，按键中断 GiveFromISR 每次 +1，keyTask 用 Take 逐个消费，解决二值信号量连按合并丢事件的问题） | （烧录实测：快速连按 5 次 BOOT 打印 taken #1～#5 一行不少，isr 领先任务每 400ms 逐个追上；凑满 5 次彩灯变蓝） |
 
 > 目录里的 `01-GPIO点灯/` 是 Day 1 最早搭的骨架，代码没改动，留着当备份；真正烧过的版本在 `day01-blink-serial/`。
 > 每个 dayXX 目录里都有单独的 README，写当天做了什么、怎么复现。
